@@ -4,6 +4,7 @@ import com.gabriel.Views.CadastroViws;
 import com.gabriel.Views.LoginViws;
 import com.gabriel.Views.MenuViws;
 import com.gabriel.entity.PessoaEntity;
+import com.gabriel.repository.ConsultaRepository;
 import com.gabriel.util.ColoresUtil;
 
 import java.util.LinkedList;
@@ -14,7 +15,19 @@ import java.util.Scanner;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) throws Exception {
-        List<PessoaEntity> pessoaEntities = new LinkedList<PessoaEntity>();
+
+        System.out.println(ConsultaRepository.ConsultarPessoa("gabriel"));
+        System.out.println(ConsultaRepository.consultarTodasPessoas().toString());
+
+
+
+
+
+
+
+
+
+        /*List<PessoaEntity> pessoaEntities = new LinkedList<PessoaEntity>();
         var opcao = 0;
         Scanner scanner = new Scanner(System.in);
 
@@ -32,7 +45,7 @@ public class Main {
                 default -> ColoresUtil.printRed("Opcao invalida");
             }
         }
-
+        */
 
     }
 }
