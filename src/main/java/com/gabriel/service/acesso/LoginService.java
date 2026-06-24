@@ -1,6 +1,7 @@
 package com.gabriel.service.acesso;
 
 import com.gabriel.entity.PessoaEntity;
+import com.gabriel.repository.ConsultaRepository;
 import com.gabriel.util.HashUtil;
 
 
@@ -8,13 +9,15 @@ import java.security.NoSuchAlgorithmException;
 import java.util.List;
 
 public class LoginService {
-    public  static  void login(List<PessoaEntity> pessoaEntities, String chave, String senha) throws Exception {
-        for(var pessoaEntiy : pessoaEntities){
-            if((pessoaEntiy.getCpf().equals(chave) || pessoaEntiy.getEmail().equals(chave)) && pessoaEntiy.getSenha().equals(HashUtil.gerarHash(senha))){
-                return;
-            };
-        }
+    public  static  PessoaEntity login(String chave, String senha) throws Exception {
 
-       throw new Exception("Nao foi possivel Logar");
+        var resultado = ConsultaRepository.consultarPessoaEmailouCpfeSenha(chave,HashUtil.gerarHash(senha));
+        if ( resultado!= null){
+
+        }else{
+            throw new Exception("Cpf ou Email ou Senha estao errados");
+        }
+        return resultado;
+
     }
 }

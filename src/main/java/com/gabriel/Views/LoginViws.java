@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Scanner;
 
 public class LoginViws {
-    public static void LiginExibir(Scanner scanner, List<PessoaEntity> pessoaEntities) throws Exception {
-        ClearUtil.LimparTerminal(2000);
+    public static void LiginExibir(Scanner scanner) throws Exception {
+        ClearUtil.LimparTerminal(0);
 
         ColoresUtil.printYellow("==============================Login==============================");
         ColoresUtil.printCyan("Digite Seu Email ou Cpf");
@@ -22,11 +22,16 @@ public class LoginViws {
         ColoresUtil.printBlue("Digite a sua senha ");
         var senha = scanner.nextLine();
 
-        LoginService.login(pessoaEntities,chave,senha);
+        var pessoa = LoginService.login(chave,senha);
 
-        ColoresUtil.printGreen("Logado");
+        ClearUtil.LimparTerminal(0);
 
-        ClearUtil.LimparTerminal(2500);
+        ColoresUtil.printGreen("====================================/LOGADO\\==============================");
+        ColoresUtil.printCyan("CPF: " +pessoa.getCpf());
+        ColoresUtil.printBlue("Email" +pessoa.getEmail());
+        ColoresUtil.printCyan("Nome" +pessoa.getNome());
+
+        ClearUtil.LimparTerminal(0);
 
     }
 }

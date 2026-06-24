@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ConsultaRepository {
-     public static PessoaEntity consultarPessoa (String nome){
+     public static PessoaEntity consultarPessoaNome (String nome){
          PessoaEntity pessoa = null;
          try (
                  var cn = ConexaoDataBaseRepository.connection();
@@ -21,6 +21,7 @@ public class ConsultaRepository {
                                  .nome(rs.getString("nome"))
                                  .email(rs.getString("email"))
                                  .cpf(rs.getString("cpf"))
+                                 .senha(rs.getString("senha"))
                                  .build();
                     }
                 }catch (Exception e){ e.printStackTrace();}
@@ -31,6 +32,36 @@ public class ConsultaRepository {
 
          return pessoa;
      }
+
+    public static PessoaEntity consultarPessoaEmailouCpfeSenha (String chave, String senha){
+        PessoaEntity pessoa = null;
+        try (
+                var cn = ConexaoDataBaseRepository.connection();
+                var ps = cn.prepareStatement("SELECT * FROM PESSOA WHERE (cpf = ? OR email = ?) AND senha = ?")
+        ){
+            ps.setString(1,chave);
+            ps.setString(2,chave);
+            ps.setString(3,senha);
+
+            try(var rs = ps.executeQuery()){
+                if(rs.next()){
+                    pessoa = PessoaEntity.builder()
+                            .nome(rs.getString("nome"))
+                            .email(rs.getString("email"))
+                            .cpf(rs.getString("cpf"))
+                            .senha(rs.getString("senha"))
+                            .build();
+                }else {
+                    return null;
+                }
+            }catch (Exception e){ e.printStackTrace();}
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+
+        return pessoa;
+    }
 
     public static List<PessoaEntity> consultarTodasPessoas() {
 

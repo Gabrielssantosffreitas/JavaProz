@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.Scanner;
 
 public class CadastroViws {
-    public static void CadastroExibir(Scanner scanner, List<PessoaEntity> pessoaEntities) throws Exception {
-        ClearUtil.LimparTerminal(2000);
+    public static void CadastroExibir(Scanner scanner ) throws Exception {
+        ClearUtil.LimparTerminal(0);
 
         ColoresUtil.printYellow("====================CADASTRO====================");
         ColoresUtil.printBlue("Digite seu nome");
@@ -20,21 +20,23 @@ public class CadastroViws {
         var nome = scanner.nextLine();
 
         ColoresUtil.printCyan("Digite seu Cpf");
+        ColoresUtil.printRed("CPF tem que sequir essa regra: XXX.XXX.XXX-XX");
 
         var cpf = scanner.nextLine();
 
         ColoresUtil.printBlue("Digite seu Email");
+        ColoresUtil.printRed("CPF tem que sequir essa regra: Tester@Tester.tester");
 
         var email = scanner.nextLine();
 
         ColoresUtil.printCyan("Digite sua senha");
-        ColoresUtil.printRed("Obs: \nPelo menos 1 letra Maiuscula\nPelo menos 1 numero\nPelo menos 1 carecter especial\n no minimo 8 digitos");
+        ColoresUtil.printRed("Obs: \nPelo menos 1 letra Maiuscula\nPelo menos 1 numero\nPelo menos 1 carecter especial\n no minimo 8 digitos\nPelo menos uma letra minuscula");
         var senha = scanner.nextLine();
 
-        CadastroService.cadastro(pessoaEntities, PessoaEntity.builder().nome(nome).senha(senha).cpf(cpf).email(email).build());
+        CadastroService.cadastro(PessoaEntity.builder().nome(nome).senha(senha).cpf(cpf).email(email).build());
 
         ColoresUtil.printGreen("Cadastrado com sucesso ");
-        ClearUtil.LimparTerminal(3500);
+        ClearUtil.LimparTerminal(0);
 
     }
 }
