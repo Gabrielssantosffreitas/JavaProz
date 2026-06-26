@@ -1,9 +1,9 @@
 package com.gabriel.repository;
 
-import com.gabriel.entity.PessoaEntity;
+import com.gabriel.record.AutualisarRequestDTO;
 
 public class AutualisarRepository {
-    public static String atualizarPessoa(PessoaEntity pessoa) {
+    public static boolean atualizarPessoa(AutualisarRequestDTO DTO) {
 
         String sql = """
             UPDATE PESSOA
@@ -16,16 +16,12 @@ public class AutualisarRepository {
                 var ps = cn.prepareStatement(sql)
         ) {
 
-            ps.setString(1, pessoa.getSenha());
-            ps.setString(3, pessoa.getEmail());
+            ps.setString(1, DTO.senha());
+            ps.setString(3, DTO.email());
 
             int linhas = ps.executeUpdate();
 
-            if (linhas > 0) {
-                return "Cadastro atualizado.";
-            }
-
-            return "Pessoa não encontrada.";
+            return linhas > 0;
 
         } catch (Exception e) {
             throw new RuntimeException(e);

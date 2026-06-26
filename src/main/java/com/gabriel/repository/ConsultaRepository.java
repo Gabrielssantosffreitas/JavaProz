@@ -1,14 +1,17 @@
 package com.gabriel.repository;
 
 import com.gabriel.entity.PessoaEntity;
+import com.gabriel.record.ConsultarPessoaResponseDTO;
+import com.gabriel.record.ConsutarPessoasEmailouCpfeSenhaRequest;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 public class ConsultaRepository {
-     public static PessoaEntity consultarPessoaNome (String nome){
-         PessoaEntity pessoa = null;
+     public static List<ConsultarPessoaResponseDTO> consultarPessoaNome (String nome){
+         List<ConsultarPessoaResponseDTO> listaPessoasResponseDTO = new LinkedList<>();
          try (
                  var cn = ConexaoDataBaseRepository.connection();
                  var ps = cn.prepareStatement("SELECT * FROM PESSOA WHERE nome = ?")
@@ -16,41 +19,33 @@ public class ConsultaRepository {
                 ps.setString(1,nome);
 
                 try(var rs = ps.executeQuery()){
-                    if(rs.next()){
-                         pessoa = PessoaEntity.builder()
-                                 .nome(rs.getString("nome"))
-                                 .email(rs.getString("email"))
-                                 .cpf(rs.getString("cpf"))
-                                 .senha(rs.getString("senha"))
-                                 .build();
+                    while (rs.next()){
+                         listaPessoasResponseDTO.add(new ConsultarPessoaResponseDTO(rs.getString("nome"),rs.getString("cpf"),rs.getString("email")));
                     }
-                }catch (Exception e){ e.printStackTrace();}
+                }catch (Exception e){ throw new RuntimeException(e);}
 
             } catch (SQLException ex) {
-                ex.printStackTrace();
+                throw new RuntimeException(ex);
             }
 
-         return pessoa;
+         return listaPessoasResponseDTO;
      }
 
-    public static PessoaEntity consultarPessoaEmailouCpfeSenha (String chave, String senha){
-        PessoaEntity pessoa = null;
+    public static ConsultarPessoaResponseDTO consultarPessoaEmailouCpfeSenha (ConsutarPessoasEmailouCpfeSenhaRequest request){
+        ConsultarPessoaResponseDTO pessoa = null;
         try (
                 var cn = ConexaoDataBaseRepository.connection();
                 var ps = cn.prepareStatement("SELECT * FROM PESSOA WHERE (cpf = ? OR email = ?) AND senha = ?")
         ){
-            ps.setString(1,chave);
-            ps.setString(2,chave);
-            ps.setString(3,senha);
+            ps.setString(1,request.chave());
+            ps.setString(2, request.chave());
+            ps.setString(3, request.senha());
 
             try(var rs = ps.executeQuery()){
                 if(rs.next()){
-                    pessoa = PessoaEntity.builder()
-                            .nome(rs.getString("nome"))
-                            .email(rs.getString("email"))
-                            .cpf(rs.getString("cpf"))
-                            .senha(rs.getString("senha"))
-                            .build();
+
+                    pessoa = new ConsultarPessoaResponseDTO(rs.getString("nome"),rs.getString("cpf"),rs.getString("email"));
+
                 }else {
                     return null;
                 }
@@ -63,9 +58,9 @@ public class ConsultaRepository {
         return pessoa;
     }
 
-    public static List<PessoaEntity> consultarTodasPessoas() {
+    public static List<ConsultarPessoaResponseDTO> consultarTodasPessoas() {
 
-        List<PessoaEntity> pessoas = new ArrayList<>();
+        List<ConsultarPessoaResponseDTO> pessoas = new LinkedList<>();
 
         try (
                 var cn = ConexaoDataBaseRepository.connection();
@@ -75,13 +70,7 @@ public class ConsultaRepository {
 
             while (rs.next()) {
 
-                PessoaEntity pessoa = PessoaEntity.builder()
-                        .nome(rs.getString("nome"))
-                        .email(rs.getString("email"))
-                        .cpf(rs.getString("cpf"))
-                                .build();
-
-                pessoas.add(pessoa);
+                pessoas.add(new ConsultarPessoaResponseDTO(rs.getString("nome"),rs.getString("cpf"),rs.getString("email")));
             }
 
         } catch (SQLException e) {

@@ -1,6 +1,7 @@
 package com.gabriel.Views;
 
 import com.gabriel.entity.PessoaEntity;
+import com.gabriel.record.ConsutarPessoasEmailouCpfeSenhaRequest;
 import com.gabriel.service.acesso.LoginService;
 import com.gabriel.util.ClearUtil;
 import com.gabriel.util.ColoresUtil;
@@ -10,7 +11,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class LoginViws {
-    public static void LiginExibir(Scanner scanner) throws Exception {
+    public static void LiginExibir(Scanner scanner) throws InterruptedException {
         ClearUtil.LimparTerminal(0);
 
         ColoresUtil.printYellow("==============================Login==============================");
@@ -21,17 +22,22 @@ public class LoginViws {
 
         ColoresUtil.printBlue("Digite a sua senha ");
         var senha = scanner.nextLine();
-
-        var pessoa = LoginService.login(chave,senha);
-
+    try {
+        var pessoa = LoginService.login(new ConsutarPessoasEmailouCpfeSenhaRequest(chave,senha));
         ClearUtil.LimparTerminal(0);
 
         ColoresUtil.printGreen("====================================/LOGADO\\==============================");
-        ColoresUtil.printCyan("CPF: " +pessoa.getCpf());
-        ColoresUtil.printBlue("Email" +pessoa.getEmail());
-        ColoresUtil.printCyan("Nome" +pessoa.getNome());
+        ColoresUtil.printCyan("CPF: " +pessoa.cpf());
+        ColoresUtil.printBlue("Email" +pessoa.email());
+        ColoresUtil.printCyan("Nome" +pessoa.nome());
 
-        ClearUtil.LimparTerminal(0);
+    }catch (Exception e){
+        ColoresUtil.printRed(e.getMessage());
+    }
+
+
+
+
 
     }
 }

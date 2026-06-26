@@ -1,8 +1,6 @@
 package com.gabriel;
 
-import com.gabriel.Views.CadastroViws;
-import com.gabriel.Views.LoginViws;
-import com.gabriel.Views.MenuViws;
+import com.gabriel.Views.*;
 import com.gabriel.entity.PessoaEntity;
 
 import com.gabriel.util.ColoresUtil;
@@ -18,7 +16,7 @@ public class Main {
         var opcao = 0;
         Scanner scanner = new Scanner(System.in);
 
-        while (opcao !=3) {
+        while (opcao !=7) {
 
 
             MenuViws.ExibirMenu();
@@ -27,10 +25,11 @@ public class Main {
 
             switch (opcao) {
                 case 1 -> CadastroViws.CadastroExibir(scanner);
-                case 2 -> ColoresUtil.printYellow("Ate Mais");
-                case 4 -> ColoresUtil.printYellow("Ate Mais");
+                case 2 -> ConsultarViews.exibir(scanner);
+                case 3 -> AutualisarViws.exibir(scanner);
+                case 4 -> ExcluirView.exibir(scanner);
                 case 5 -> LoginViws.LiginExibir(scanner);
-                case 6 -> ColoresUtil.printYellow("Ate Mais");
+                case 6 -> Listarviews.exibir(scanner);
                 case 7 -> ColoresUtil.printYellow("Ate Mais");
                 default -> ColoresUtil.printRed("Opcao invalida");
             }
