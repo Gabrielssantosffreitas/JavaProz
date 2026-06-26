@@ -17,6 +17,7 @@ public class Listarviews {
             var listPessoas = ListarServices.listar();
             listPessoas.forEach(
                     p -> {
+                        ColoresUtil.printPurple("----------");
                         ColoresUtil.printCyan(p.nome());
                         ColoresUtil.printBlue(p.email());
                         ColoresUtil.printCyan(p.cpf());

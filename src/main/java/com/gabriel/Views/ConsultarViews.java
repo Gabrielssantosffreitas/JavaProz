@@ -16,9 +16,11 @@ public class ConsultarViews {
 
         try {
             var listPessoas = ConsultarService.consultar(nome);
-            ColoresUtil.printPurple("-------------");
+
             listPessoas.forEach(
+
                     p -> {
+                        ColoresUtil.printPurple("-------------");
                         ColoresUtil.printCyan(p.nome());
                         ColoresUtil.printBlue(p.email());
                         ColoresUtil.printCyan(p.cpf());
