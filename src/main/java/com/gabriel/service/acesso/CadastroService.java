@@ -1,6 +1,7 @@
 package com.gabriel.service.acesso;
 
 import com.gabriel.entity.PessoaEntity;
+import com.gabriel.exception.SenhaForteException;
 import com.gabriel.repository.CriarPessoaRepository;
 import com.gabriel.util.HashUtil;
 import com.gabriel.util.RegexUtil;
@@ -16,7 +17,7 @@ public class CadastroService {
         } else if (!RegexUtil.eEmail(pessoaEntity.getEmail())) {
             throw new Exception("Email invalido");
         }else if (!RegexUtil.eSenhaForte(pessoaEntity.getSenha())) {
-            throw new Exception("Senha invalido");
+            throw new SenhaForteException();
         }
     }
 

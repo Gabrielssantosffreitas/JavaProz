@@ -39,10 +39,7 @@ public class CadastroViws {
             ColoresUtil.printRed(e.getMessage());
         }
 
-
-
         ColoresUtil.printGreen("Cadastrado com sucesso ");
-        ClearUtil.LimparTerminal(0);
 
     }
 }

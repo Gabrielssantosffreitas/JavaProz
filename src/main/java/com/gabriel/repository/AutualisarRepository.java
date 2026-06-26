@@ -17,7 +17,7 @@ public class AutualisarRepository {
         ) {
 
             ps.setString(1, DTO.senha());
-            ps.setString(3, DTO.email());
+            ps.setString(2, DTO.email());
 
             int linhas = ps.executeUpdate();
 
